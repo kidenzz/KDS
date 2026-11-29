@@ -508,27 +508,18 @@ finishButton.addEventListener('click', async () => {
         return;
     }
 
-    clearInterval(timerInterval);
-    clearInterval(sessionCheckInterval);
-    clearInterval(drawingHeartbeatInterval);
-    drawingHeartbeatInterval = null;
+    
+clearInterval(timerInterval);
+clearInterval(sessionCheckInterval);
+clearInterval(drawingHeartbeatInterval);
+drawingHeartbeatInterval = null;
 
-    editorScreen.classList.add('hidden');
-    inactiveScreen.classList.remove('hidden');
+stopPixelSync();
+pixelSyncQueue.clear();
 
-    inactiveTitle.textContent = 'DESENHO FINALIZADO!';
-    inactiveMessage.textContent ='Seu desenho foi enviado com sucesso. Obrigado por participar!';
+// Mantém os dados do participante e retorna ao lobby.
+window.location.replace('/');
 
-    localStorage.removeItem('kds_nickname');
-    localStorage.removeItem('kds_participant_id');
-    localStorage.removeItem('kds_connection_token');
-
-    sessionStorage.removeItem('kds_nickname');
-    sessionStorage.removeItem('kds_participant_id');
-    sessionStorage.removeItem('kds_connection_token');
-
-    stopPixelSync();
-    pixelSyncQueue.clear();
 });
 
 
