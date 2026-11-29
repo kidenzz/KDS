@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDS - Drawing Editor</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="drawing-container">
+
+        <section id="setup-screen" class="drawing-panel hidden">
+            <h1>CONFIGURE SEU DESENHO</h1>
+            <p class="subtitle">
+                Escolha as dimensões da sua tela.
+            </p>
+
+            <div class="dimension-controls">
+                <div>
+                    <label for="canvas-width">Largura</label>
+                    <input
+                        type="number"
+                        id="canvas-width"
+                        min="8"
+                        max="128"
+                        value="32"
+                    >
+                </div>
+
+                <div>
+                    <label for="canvas-height">Altura</label>
+                    <input
+                        type="number"
+                        id="canvas-height"
+                        min="8"
+                        max="128"
+                        value="32"
+                    >
+                </div>
+            </div>
+
+            <p id="canvas-preview-size">32 × 32 pixels</p>
+
+            <button id="confirm-canvas-button">
+                COMEÇAR A DESENHAR
+            </button>
+
+            <p id="setup-error" class="admin-message"></p>
+        </section>
+
+        <section id="editor-screen" class="drawing-panel hidden">
+            <header class="drawing-header">
+                <div>
+                    <h1>KDS DRAW EDITOR</h1>
+                    <p id="drawing-info" class="subtitle"></p>
+                </div>
+
+                <div id="drawing-timer">--:--</div>
+            </header>
+
+            <div class="editor-layout">
+
+                <aside class="editor-tools">
+                    <h3>FERRAMENTAS</h3>
+
+                    <button class="tool-button active" data-tool="pencil">
+                        ✏️ Lápis
+                    </button>
+
+                    <button class="tool-button" data-tool="eraser">
+                        🧽 Borracha
+                    </button>
+
+                    <button class="tool-button" data-tool="fill">
+                        🪣 Preenchimento
+                    </button>
+
+                    <hr>
+
+                    <h3>CORES</h3>
+
+                    <div id="color-palette">
+                        <button class="color-button selected" data-color="#000000" style="background:#000000"></button>
+                        <button class="color-button" data-color="#ffffff" style="background:#ffffff"></button>
+                        <button class="color-button" data-color="#ff0000" style="background:#ff0000"></button>
+                        <button class="color-button" data-color="#ff8800" style="background:#ff8800"></button>
+                        <button class="color-button" data-color="#ffff00" style="background:#ffff00"></button>
+                        <button class="color-button" data-color="#00cc00" style="background:#00cc00"></button>
+                        <button class="color-button" data-color="#00ccff" style="background:#00ccff"></button>
+                        <button class="color-button" data-color="#0000ff" style="background:#0000ff"></button>
+                        <button class="color-button" data-color="#8800ff" style="background:#8800ff"></button>
+                        <button class="color-button" data-color="#ff00aa" style="background:#ff00aa"></button>
+                        <button class="color-button" data-color="#888888" style="background:#888888"></button>
+                        <button class="color-button" data-color="#8b4513" style="background:#8b4513"></button>
+                    </div>
+
+                    <label for="custom-color">Cor personalizada</label>
+                    <input type="color" id="custom-color" value="#000000">
+
+                    <hr>
+
+                    <button id="undo-button">↶ Desfazer</button>
+                    <button id="clear-button">Limpar tela</button>
+                    <button id="finish-button">Finalizar desenho</button>
+                </aside>
+
+                <section class="canvas-area">
+                    <div id="canvas-wrapper">
+                        <canvas id="drawing-canvas"></canvas>
+                    </div>
+                    <p id="canvas-dimensions"></p>
+                </section>
+
+            </div>
+
+            <p id="editor-message" class="admin-message"></p>
+        </section>
+
+        <section id="inactive-screen" class="drawing-panel hidden">
+            <h1 id="inactive-title">SESSÃO ENCERRADA</h1>
+
+            <p id="inactive-message" class="subtitle">
+                Sua rodada de desenho não está mais ativa.
+            </p>
+
+            <button id="return-to-lobby-button">
+                VOLTAR À FILA
+            </button>
+        </section>
+
+    </main>
+
+    <script type="module" src="/drawing.js"></script>
+</body>
+</html>

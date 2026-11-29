@@ -1,0 +1,760 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 450px;
+}
+
+.panel {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #999;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    background: #222;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    padding: 15px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a855f7;
+}
+
+button {
+    background: #9333ea;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #a855f7;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#error-message {
+    color: #ff5555;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.waiting-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+#waiting-screen p {
+    color: #aaa;
+    margin-top: 12px;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* Painel administrativo */
+
+#login-form {
+    margin-top: 25px;
+}
+
+#login-form input + input {
+    margin-top: 0;
+}
+
+.admin-status {
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 25px 0;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+#logout-button {
+    background: #333;
+    width: 100%;
+}
+
+#logout-button:hover {
+    background: #444;
+}
+
+
+/* Fila administrativa */
+
+.queue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.queue-header h2 {
+    font-size: 18px;
+    margin: 0 0 5px;
+}
+
+.queue-header p {
+    color: #999;
+    font-size: 13px;
+    margin: 0;
+}
+
+#refresh-button {
+    width: auto;
+    padding: 12px 16px;
+    font-size: 12px;
+}
+
+.participant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.participant-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.participant-name {
+    color: white;
+    font-weight: bold;
+}
+
+.participant-time {
+    color: #888;
+    font-size: 12px;
+}
+
+.empty-queue {
+    color: #888;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+#queue-error {
+    color: #ff6464;
+    font-size: 13px;
+}
+
+
+/* ==================================
+   KDS ADMIN PANEL
+================================== */
+
+.admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding-bottom: 12px;
+}
+
+.tab-button {
+    background: transparent;
+    color: #aaa;
+    border: 1px solid transparent;
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.tab-button.active {
+    color: white;
+    background: rgba(150, 90, 255, 0.2);
+    border-color: #9660ff;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-player-card,
+.admin-ban-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.admin-player-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 150px;
+}
+
+.admin-player-info strong {
+    font-size: 16px;
+    color: white;
+}
+
+.admin-player-info small {
+    color: #aaa;
+    overflow-wrap: anywhere;
+}
+
+.admin-player-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.kick-button,
+.temp-ban-button,
+.permanent-ban-button,
+.unban-button,
+.secondary-button {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.kick-button {
+    background: #555;
+    color: white;
+}
+
+.temp-ban-button {
+    background: #a86a18;
+    color: white;
+}
+
+.permanent-ban-button {
+    background: #a83248;
+    color: white;
+}
+
+.unban-button {
+    background: #258653;
+    color: white;
+}
+
+.secondary-button {
+    background: #444;
+    color: white;
+}
+
+.kick-button:hover,
+.temp-ban-button:hover,
+.permanent-ban-button:hover,
+.unban-button:hover,
+.secondary-button:hover {
+    filter: brightness(1.2);
+}
+
+.admin-message {
+    margin-top: 15px;
+    min-height: 20px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .admin-header,
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .admin-player-card,
+    .admin-ban-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-player-actions {
+        width: 100%;
+    }
+
+    .admin-player-actions button {
+        flex: 1;
+    }
+}
+
+
+.session-controls {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.session-controls h2 {
+    margin-top: 0;
+}
+
+.session-start-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.session-start-row label {
+    color: #ccc;
+}
+
+.session-start-row select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #20202b;
+    color: white;
+    font-size: 14px;
+}
+
+#start-session-button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #8055e8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#start-session-button:hover {
+    background: #966ff0;
+}
+
+#start-session-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#active-session-info {
+    margin-top: 16px;
+    color: #c6aaff;
+    font-weight: bold;
+}
+
+#session-duration {
+    width: 90px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #20202b;
+    color: white;
+    font-size: 14px;
+}
+
+#interrupt-session-button {
+    margin-top: 12px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #c04444;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#interrupt-session-button:hover {
+    background: #e05252;
+}
+
+#interrupt-session-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+#session-timer {
+    margin-top: 12px;
+    font-size: 36px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    color: #c6aaff;
+    letter-spacing: 2px;
+}
+
+
+/* KDS DRAWING EDITOR */
+
+.drawing-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.drawing-panel {
+    padding: 25px;
+    background: #171720;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    color: white;
+}
+
+.drawing-panel h1 {
+    font-size: 24px;
+}
+
+.dimension-controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 30px 0 15px;
+}
+
+.dimension-controls div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dimension-controls input {
+    width: 120px;
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background: #242430;
+    color: white;
+    font-size: 18px;
+}
+
+#canvas-preview-size {
+    color: #c6aaff;
+    margin-bottom: 20px;
+}
+
+#confirm-canvas-button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #8055e8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.drawing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#drawing-timer {
+    font-size: 30px;
+    font-weight: bold;
+    color: #c6aaff;
+    font-variant-numeric: tabular-nums;
+}
+
+.editor-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.editor-tools {
+    width: 210px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.editor-tools h3 {
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+.editor-tools button {
+    padding: 11px;
+    border: 1px solid #393943;
+    border-radius: 7px;
+    background: #242430;
+    color: white;
+    cursor: pointer;
+    text-align: left;
+}
+
+.editor-tools button:hover,
+.editor-tools button.active {
+    border-color: #966ff0;
+    background: #38304d;
+}
+
+.editor-tools button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#color-palette {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.editor-tools .color-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 2px solid #555;
+    border-radius: 6px;
+}
+
+.editor-tools .color-button.selected {
+    outline: 2px solid #b99aff;
+    outline-offset: 2px;
+}
+
+#custom-color {
+    width: 100%;
+    height: 38px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.canvas-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+#canvas-wrapper {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    padding: 15px;
+    background-color: #252530;
+    border-radius: 10px;
+    background-image:
+        linear-gradient(45deg, #30303c 25%, transparent 25%),
+        linear-gradient(-45deg, #30303c 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #30303c 75%),
+        linear-gradient(-45deg, transparent 75%, #30303c 75%);
+    background-size: 20px 20px;
+    background-position:
+        0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+#drawing-canvas {
+    width: min(100%, 560px);
+    height: auto;
+    aspect-ratio: auto;
+    image-rendering: pixelated;
+    background: white;
+    border: 1px solid #777;
+    touch-action: none;
+    cursor: crosshair;
+    max-height: 560px;
+    object-fit: contain;
+}
+
+#canvas-dimensions {
+    color: #aaa;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .editor-layout {
+        flex-direction: column;
+    }
+
+    .editor-tools {
+        width: 100%;
+    }
+
+    #color-palette {
+        grid-template-columns: repeat(6, 1fr);
+        max-width: 300px;
+    }
+
+    .drawing-header {
+        align-items: flex-start;
+    }
+}
+
+#finish-button {
+    background: #238b65;
+    border-color: #238b65;
+    font-weight: bold;
+}
+
+#finish-button:hover {
+    background: #2eaa7b;
+}
+
+
+#live-drawing-panel {
+    width: 100%;
+}
+
+.live-drawing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.live-zoom-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.live-zoom-controls button {
+    cursor: pointer;
+}
+
+#zoom-level {
+    min-width: 95px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+#live-canvas-viewport {
+    width: 100%;
+    height: 600px;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #242424;
+
+    background-image:
+        linear-gradient(45deg, #333 25%, transparent 25%),
+        linear-gradient(-45deg, #333 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #333 75%),
+        linear-gradient(-45deg, transparent 75%, #333 75%);
+
+    background-size: 20px 20px;
+    background-position:
+        0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+#live-drawing-canvas {
+    display: block;
+    flex: none;
+    max-width: none;
+    max-height: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#live-drawing-panel:fullscreen {
+    background: #151515;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+#live-drawing-panel:fullscreen #live-canvas-viewport {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+}
+
+@media (max-width: 700px) {
+    .live-drawing-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

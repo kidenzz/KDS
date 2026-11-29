@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KDL - Administração</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main class="container">
+
+        <!-- LOGIN -->
+        <section id="login-screen" class="panel">
+            <h1>KDL ADMIN</h1>
+            <p class="subtitle">Painel administrativo</p>
+
+            <form id="login-form">
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="E-mail"
+                    autocomplete="username"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Senha"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" id="login-button">
+                    ENTRAR
+                </button>
+            </form>
+
+            <p id="login-error" class="admin-message"></p>
+        </section>
+
+
+        <!-- PAINEL -->
+        <section id="admin-screen" class="panel hidden">
+
+            <header class="admin-header">
+                <div>
+                    <h1>KDL ADMIN</h1>
+                    <p class="subtitle">Controle da sala</p>
+                </div>
+
+                <button id="logout-button" class="secondary-button">
+                    SAIR
+                </button>
+            </header>
+
+
+            <!-- NAVEGAÇÃO -->
+            <nav class="admin-tabs">
+                <button class="tab-button active" data-tab="participants">
+                    Participantes
+                </button>
+
+                <button class="tab-button" data-tab="moderation">
+                    Moderação
+                </button>
+                <button class="tab-button" data-tab="drawings">
+                    Desenhos finalizados
+                </button>
+            </nav>
+            
+
+            <!-- ABA PARTICIPANTES -->
+            <section id="participants-tab" class="admin-tab">
+                <div class="section-heading">
+                    <h2>Fila de participantes</h2>
+
+                    <button id="refresh-button" class="secondary-button">
+                        ATUALIZAR
+                    </button>
+                </div>
+
+                <div class="session-controls">
+                    <h2>Nova rodada</h2>
+
+                    <div id="active-session-info">
+                        Nenhuma rodada iniciada.
+                    </div>
+
+                    <div id="session-timer">
+                        --:--
+                    </div>
+
+                    <button id="interrupt-session-button" hidden>
+                        INTERROMPER DESENHO
+                    </button>
+
+                    <div class="session-start-row">
+                        <label for="session-duration">Duração:</label>
+
+                        <input
+                            type="number"
+                            id="session-duration"
+                            value="5"
+                            min="1"
+                            max="120"
+                            step="1"
+                        >
+
+                        <button id="start-session-button">
+                            SORTEAR PARTICIPANTE
+                        </button>
+                    </div>
+
+                    <div id="active-session-info">
+                        Nenhuma rodada iniciada.
+                    </div>
+                </div>
+
+
+                <p class="subtitle">
+                    Participantes conectados aguardando sua vez.
+                </p>
+
+                <div id="queue-list" class="admin-list">
+                    <p>Carregando participantes...</p>
+                </div>
+
+            </section>
+
+
+            <!-- ABA MODERAÇÃO -->
+            <section id="moderation-tab" class="admin-tab hidden">
+
+                <h2>Gerenciamento de banimentos</h2>
+
+                <p class="subtitle">
+                    Consulte, gerencie e revogue banimentos.
+                </p>
+
+                <div id="bans-list" class="admin-list">
+                    <p>Carregando banimentos...</p>
+                </div>
+
+            </section>
+
+            <!-- ABA DESENHOS FINALIZADOS -->
+            <section id="drawings-tab" class="admin-tab hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Desenhos finalizados</h2>
+                        <p class="subtitle">
+                            Desenhos enviados pelos participantes.
+                        </p>
+                    </div>
+
+                    <button id="refresh-drawings-button" class="secondary-button">
+                        ATUALIZAR
+                    </button>
+                </div>
+
+                <div id="completed-drawings-list" class="admin-list">
+                    <p>Carregando desenhos...</p>
+                </div>
+            </section>
+
+
+            <p id="admin-message" class="admin-message"></p>
+
+        </section>
+
+        <!-- DESENHO EM TEMPO REAL -->
+        <section id="live-drawing-panel" class="admin-panel">
+            <div class="live-drawing-header">
+                <div>
+                    <h2>DESENHO EM TEMPO REAL</h2>
+                    <p id="live-drawing-status">
+                        Aguardando participante...
+                    </p>
+                </div>
+
+                <div class="live-zoom-controls">
+                    <button id="zoom-out-button" type="button">−</button>
+
+                    <span id="zoom-level">16 px/pixel</span>
+
+                    <button id="zoom-in-button" type="button">+</button>
+
+                    <button id="zoom-reset-button" type="button">
+                        Ajustar
+                    </button>
+
+                    <button id="zoom-fullscreen-button" type="button">
+                        ⛶ Tela cheia
+                    </button>
+                </div>
+            </div>
+
+            <div id="live-canvas-viewport">
+                <canvas id="live-drawing-canvas"></canvas>
+            </div>
+
+            <p id="live-drawing-info"></p>
+        </section>
+
+
+    </main>
+
+    <script type="module" src="/admin.js"></script>
+</body>
+</html>

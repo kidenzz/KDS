@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidenzz Draw System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section id="join-screen" class="panel">
+            <h1>KIDENZZ LIVE DRAW</h1>
+            <p class="subtitle">Desenhe ao vivo com a comunidade!</p>
+
+            <form id="join-form">
+                <input
+                    type="text"
+                    id="nickname"
+                    placeholder="Seu nickname..."
+                    maxlength="20"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="join-button">
+                    ENTRAR NA FILA
+                </button>
+            </form>
+
+            <p id="error-message"></p>
+        </section>
+
+        <section id="waiting-screen" class="panel hidden">
+            <div class="waiting-icon">✏️</div>
+            <h1>Aguardando sua vez!</h1>
+            <p>Você está na fila de participantes.</p>
+            <p id="player-name"></p>
+        </section>
+
+    </main>
+
+    <script type="module" src="/src.js"></script>
+
+</body>
+</html>
