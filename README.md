@@ -28,7 +28,7 @@ Whether it's creating funny pixel art, challenging the community, or simply shar
 | Vite | Development and build tooling |
 | Cloudflare Pages | Web hosting |
 
-## 🏗️ Architecture
+## Architecture
 
 KDS consists of two main interfaces:
 
@@ -42,7 +42,7 @@ A dedicated desktop application that allows the host to manage the drawing room,
 
 Both interfaces communicate through Supabase.
 
-## 🚀 Project Status
+## Project Status
 
 KDS is currently under active development.
 
@@ -50,7 +50,7 @@ Core features such as participant selection, session management, pixel art editi
 
 Future improvements may include additional drawing tools, performance optimizations, and direct integration with game development workflows.
 
-## 🔮 Future Goals
+## Future Goals
 
 - Export completed drawings as PNG images.
 - Integrate community artwork into Unity projects.
@@ -62,10 +62,6 @@ Future improvements may include additional drawing tools, performance optimizati
 KDS uses Supabase authentication and server-side authorization for administrative operations.
 
 Sensitive credentials and privileged API keys must never be exposed in the public frontend or committed to the repository.
-
-## 📜 License
-
-See the [LICENSE](LICENSE) file for licensing information, if one is included.
 
 ---
 
