@@ -65,6 +65,6 @@ Sensitive credentials and privileged API keys must never be exposed in the publi
 
 ---
 
-**Created by [Kidenzz](https://github.com/YOUR_USERNAME)**
+**Created by [Kidenzz](https://github.com/kidenzz)**
 
 *Turning livestream communities into creative experiences, one pixel at a time.*
