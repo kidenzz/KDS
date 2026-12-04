@@ -1,4 +1,4 @@
-# Kidenzz Draw System (KDS)
+# Kidenzz Draw System (KDS) built with ChatGPT.
 
 **A livestream community drawing platform. One community, one canvas, countless possibilities.**
 
